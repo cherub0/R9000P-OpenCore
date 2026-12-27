@@ -34,4 +34,4 @@ Git 中的 config.example.plist 已移除本机身份和部分私有字段，不
 
 ## 2026-12-27 两处引导已同步
 
-雷克沙内置 EFI 与 ASUS U 盘统一采用 unified-ventura 配置。同步前从内置盘回读的 207 个文件与 lexar-snapshot 全部一致，已存入同级私有目录 before-sync.zip。新增 BlueToolFixup273.kext 的两个文件并替换 config.plist 后，两边 EFI/BOOT 的 209 个文件 SHA-256 逐一相同，目录递归比较无差异，plist 语法通过。已卸载内置 EFI 分区。尚未验证此次变更后的无 U 盘冷启动。今后仅凭驱动版本或启动参数无法区分引导来源。
+雷克沙内置 EFI 与 ASUS U 盘统一采用 unified-ventura 配置。同步前从内置盘回读的 207 个文件与 lexar-snapshot 全部一致，已存入同级私有目录 before-sync.zip。新增 BlueToolFixup273.kext 的两个文件并替换 config.plist 后，两边 EFI/BOOT 的 209 个文件 SHA-256 逐一相同，目录递归比较无差异，plist 语法通过。已卸载内置 EFI 分区。同步后用户已确认拔掉 U 盘可以从内置盘启动 macOS。今后仅凭驱动版本或启动参数无法区分引导来源。
