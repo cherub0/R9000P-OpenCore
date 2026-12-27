@@ -31,3 +31,7 @@ Git 中的 config.example.plist 已移除本机身份和部分私有字段，不
 完整 ZIP 在仓库同级 R9000P-private 中，含设备身份，未加密，不要公开。进入该目录执行 shasum -a 256 -c SHA256SUMS。另保留一份离线副本。备份不包含 macOS 系统、用户数据或恢复镜像。
 
 如果两边同步后都不能启动，使用 Windows Boot Manager 进入 Windows。先保留 U 盘现状，再把已核验的 lexar-snapshot.zip 解压到临时目录，将其中 EFI/BOOT 整目录恢复到 ASUS 启动盘相同位置，保留恢复镜像。关机后 F12 选 ASUS，确认能进桌面再处理内置引导。不要依赖固定磁盘号、重置 NVRAM 或格式化系统盘。以后测试新驱动先改一处，验证后再同步。
+
+## 2026-12-27 两处引导已同步
+
+雷克沙内置 EFI 与 ASUS U 盘统一采用 unified-ventura 配置。同步前从内置盘回读的 207 个文件与 lexar-snapshot 全部一致，已存入同级私有目录 before-sync.zip。新增 BlueToolFixup273.kext 的两个文件并替换 config.plist 后，两边 EFI/BOOT 的 209 个文件 SHA-256 逐一相同，目录递归比较无差异，plist 语法通过。已卸载内置 EFI 分区。尚未验证此次变更后的无 U 盘冷启动。今后仅凭驱动版本或启动参数无法区分引导来源。
