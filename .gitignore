@@ -1,0 +1,7 @@
+*.zip
+*.dmg
+EFI/
+config.plist
+*.log
+.DS_Store
+private/
